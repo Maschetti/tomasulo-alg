@@ -1,0 +1,11 @@
+# Teste: stores, WAR/WAW e hazard estrutural
+R1 = 0
+F2 = 5.0
+F4 = 3.0
+MEM[0] = 10.0
+LD   F6 0 R1
+ADDD F8 F2 F4
+ADDD F2 F6 F8
+MULD F10 F2 F4
+SD   F10 8 R1
+ADDD F6 F2 F4

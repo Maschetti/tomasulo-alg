@@ -1,0 +1,33 @@
+# ============================================================
+#  Arquivo de entrada do simulador de Tomasulo
+#  - Linhas iniciadas por '#' sao comentarios
+#  - Linhas com '=' definem valores iniciais
+#  - Demais linhas sao instrucoes
+#
+#  Formato das instrucoes:
+#     LD   dest  offset base      ex.: LD F6 34 R2  ->  F6 = MEM[34 + R2]
+#     SD   dado  offset base      ex.: SD F8 38 R2  ->  MEM[38 + R2] = F8
+#     ADDD dest  src1   src2      ex.: ADDD F6 F8 F2
+#     SUBD dest  src1   src2
+#     MULD dest  src1   src2
+#     DIVD dest  src1   src2
+# ============================================================
+
+# ---- valores iniciais dos registradores base ----
+R2 = 0
+R3 = 0
+
+# ---- valores iniciais de memoria (para os loads retornarem algo util) ----
+MEM[34] = 12.0
+MEM[45] = 4.0
+
+# ---- valores iniciais de registradores de ponto flutuante ----
+F4 = 2.0
+
+# ---- programa (exemplo classico de Tomasulo) ----
+LD   F6 34 R2
+LD   F2 45 R3
+MULD F0 F2 F4
+SUBD F8 F6 F2
+DIVD F10 F0 F6
+ADDD F6 F8 F2

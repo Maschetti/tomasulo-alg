@@ -1,0 +1,2207 @@
+=========================================================
+ SIMULADOR DO ALGORITMO DE TOMASULO
+ Arquivo de entrada: entrada.txt
+ Latencias: LD=2 SD=2 ADD=2 SUB=2 MUL=10 DIV=40 (ciclos)
+ Estacoes: Add=3 Mult=2 Load=3 Store=3
+=========================================================
+
+Programa carregado:
+  1: LD F6,34(R2)
+  2: LD F2,45(R3)
+  3: MUL F0,F2,F4
+  4: SUB F8,F6,F2
+  5: DIV F10,F0,F6
+  6: ADD F6,F8,F2
+
+================================ CICLO 1 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       -           -       
+  LD F2,45(R3)          -       -           -       
+  MUL F0,F2,F4          -       -           -       
+  SUB F8,F6,F2          -       -           -       
+  DIV F10,F0,F6         -       -           -       
+  ADD F6,F8,F2          -       -           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   nao   -     -           -           -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   sim   34          -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [Load1 ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [ready ] 
+  
+
+================================ CICLO 2 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2           -       
+  LD F2,45(R3)          2       -           -       
+  MUL F0,F2,F4          -       -           -       
+  SUB F8,F6,F2          -       -           -       
+  DIV F10,F0,F6         -       -           -       
+  ADD F6,F8,F2          -       -           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   nao   -     -           -           -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   sim   34          -           -         
+  Load2   sim   45          -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [Load1 ] 
+  F2    [Load2 ] F0    [ready ] F8    [ready ] F10   [ready ] 
+  
+
+================================ CICLO 3 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         -       
+  LD F2,45(R3)          2       3           -       
+  MUL F0,F2,F4          3       -           -       
+  SUB F8,F6,F2          -       -           -       
+  DIV F10,F0,F6         -       -           -       
+  ADD F6,F8,F2          -       -           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   -           2.00        Load2   -       
+  Mult2   nao   -     -           -           -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   sim   34          -           -         
+  Load2   sim   45          -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [Load1 ] 
+  F2    [Load2 ] F0    [Mult1 ] F8    [ready ] F10   [ready ] 
+  
+
+================================ CICLO 4 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         -       
+  MUL F0,F2,F4          3       -           -       
+  SUB F8,F6,F2          4       -           -       
+  DIV F10,F0,F6         -       -           -       
+  ADD F6,F8,F2          -       -           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    sim   SUB   12.00       -           -       Load2   
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   -           2.00        Load2   -       
+  Mult2   nao   -     -           -           -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   sim   45          -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [Load2 ] F0    [Mult1 ] F8    [Add1  ] F10   [ready ] 
+  
+
+================================ CICLO 5 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       -           -       
+  SUB F8,F6,F2          4       -           -       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          -       -           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    sim   SUB   12.00       4.00        -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [Mult1 ] F8    [Add1  ] F10   [Mult2 ] 
+  
+
+================================ CICLO 6 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6           -       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       -           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    sim   SUB   12.00       4.00        -       -       
+  Add2    sim   ADD   -           4.00        Add1    -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [Add2  ] 
+  F2    [ready ] F0    [Mult1 ] F8    [Add1  ] F10   [Mult2 ] 
+  
+
+================================ CICLO 7 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6-7         -       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       -           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    sim   SUB   12.00       4.00        -       -       
+  Add2    sim   ADD   -           4.00        Add1    -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [Add2  ] 
+  F2    [ready ] F0    [Mult1 ] F8    [Add1  ] F10   [Mult2 ] 
+  
+
+================================ CICLO 8 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       -           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    sim   ADD   8.00        4.00        -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [Add2  ] 
+  F2    [ready ] F0    [Mult1 ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 9 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       9           -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    sim   ADD   8.00        4.00        -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [Add2  ] 
+  F2    [ready ] F0    [Mult1 ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 10 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       9-10        -       
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    sim   ADD   8.00        4.00        -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [Add2  ] 
+  F2    [ready ] F0    [Mult1 ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 11 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [Mult1 ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 12 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [Mult1 ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 13 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [Mult1 ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 14 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6           -       
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [Mult1 ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 15 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        -       
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   sim   MUL   4.00        2.00        -       -       
+  Mult2   sim   DIV   -           12.00       Mult1   -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [Mult1 ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 16 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       -           -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 17 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 18 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 19 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 20 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 21 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 22 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 23 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 24 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 25 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 26 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 27 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 28 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 29 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 30 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 31 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 32 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 33 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 34 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 35 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 36 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 37 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 38 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 39 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 40 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 41 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 42 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 43 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 44 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 45 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 46 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 47 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 48 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 49 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 50 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 51 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 52 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 53 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 54 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 55 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17          -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 56 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17-56       -       
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   sim   DIV   8.00        12.00       -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [Mult2 ] 
+  
+
+================================ CICLO 57 ================================
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17-56       57      
+  ADD F6,F8,F2          6       9-10        11      
+
+Estacoes de Reserva (Add/Sub):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Add1    nao   -     -           -           -       -       
+  Add2    nao   -     -           -           -       -       
+  Add3    nao   -     -           -           -       -       
+
+Estacoes de Reserva (Mult/Div):
+  Nome    Busy  Op    Vj          Vk          Qj      Qk      
+  Mult1   nao   -     -           -           -       -       
+  Mult2   nao   -     -           -           -       -       
+
+Buffers de Load:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Load1   nao   -           -           -         
+  Load2   nao   -           -           -         
+  Load3   nao   -           -           -         
+
+Buffers de Store:
+  Nome    Busy  A(end)      Vk(dado)    Qk        
+  Store1  nao   -           -           -         
+  Store2  nao   -           -           -         
+  Store3  nao   -           -           -         
+
+Status dos Registradores (Qi):
+  R2    [ready ] R3    [ready ] F4    [ready ] F6    [ready ] 
+  F2    [ready ] F0    [ready ] F8    [ready ] F10   [ready ] 
+  
+
+########################################################
+#  SIMULACAO CONCLUIDA em 57 ciclos
+########################################################
+
+Tabela de Instrucoes (timing):
+  Instrucao             Issue   Execute     Write   
+  LD F6,34(R2)          1       2-3         4       
+  LD F2,45(R3)          2       3-4         5       
+  MUL F0,F2,F4          3       6-15        16      
+  SUB F8,F6,F2          4       6-7         8       
+  DIV F10,F0,F6         5       17-56       57      
+  ADD F6,F8,F2          6       9-10        11      
+
+Valores Finais dos Registradores:
+  R2     = 0.00
+  R3     = 0.00
+  F4     = 2.00
+  F6     = 12.00
+  F2     = 4.00
+  F0     = 8.00
+  F8     = 8.00
+  F10    = 0.67
+
+Memoria (posicoes acessadas):
+  MEM[34] = 12.00
+  MEM[45] = 4.00
